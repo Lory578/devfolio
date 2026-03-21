@@ -173,16 +173,6 @@ export default function OnboardingGuide({ labels }: Props) {
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => {
-          setActive(false)
-          window.localStorage.removeItem(STORAGE_STEP)
-        }}
-        className="fixed right-4 top-4 z-72 rounded-md border-2 border-(--line) bg-(--bg-elevated) px-3 py-1.5 text-xs font-bold uppercase tracking-[0.04em] text-(--ink)"
-      >
-        {labels.close}
-      </button>
     </>
   )
 }

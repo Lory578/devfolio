@@ -17,6 +17,18 @@
 
 ## Aperçu
 
+### Demo GIF Desktop (court)
+
+![Demo desktop](public/demo-desktop.gif)
+
+### Demo GIF Mobile (court)
+
+![Demo mobile](public/demo-mobile.gif)
+
+> Astuce: exporte des GIF de 8 a 12 secondes pour garder un README rapide a charger.
+
+### Captures statiques
+
 ![Screenshot DevFolio](public/Screenshot.png)
 ![Screenshot DevFolio](public/Screenshot1.png)
 
@@ -47,6 +59,22 @@
 | Tailwind CSS v4 | Styling et design system |
 | GitHub REST API | Donnees profil, repos, langages |
 | Vercel | Hebergement et deploiement |
+
+---
+
+## Architecture Rapide
+
+```mermaid
+flowchart LR
+	U[Utilisateur] --> A[Route Next.js / ou /username]
+	A --> S[Server Components]
+	S --> G[GitHub REST API]
+	G --> S
+	S --> UI[UI: ProfileCard StatsGrid ProjectCard]
+	UI --> B[Browser: partage et interactions client]
+```
+
+Flux principal: GitHub API -> Server Components -> UI.
 
 ---
 
