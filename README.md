@@ -16,7 +16,7 @@
 
 ## Aperçu
 
-![Screenshot DevFolio](public/screenshot.png)
+![Screenshot DevFolio](public/screenshot.png,public/screenshot1.png)
 
 ---
 
