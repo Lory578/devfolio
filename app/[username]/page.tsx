@@ -1,6 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 import { Metadata } from 'next'
 import { cookies } from 'next/headers'
+import Link from 'next/link'
 import { getUser, getRepos, getLanguages } from '@/lib/github'
 import ProfileCard from '@/components/ProfileCard'
 import StatsGrid from '@/components/StatsGrid'
@@ -69,12 +70,12 @@ export default async function PortfolioPage({ params }: Props) {
   return (
     <main className="page-shell min-h-screen px-4 py-8 sm:px-6 sm:py-12">
       <div className="relative mx-auto max-w-6xl">
-        <a href="/" className="mb-6 inline-flex items-center gap-1.5 text-xs text-(--ink-soft) transition-colors hover:text-(--ink)">
+        <Link href="/" className="mb-6 inline-flex items-center gap-1.5 text-xs text-(--ink-soft) transition-colors hover:text-(--ink)">
           <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
           {dict.profile.backHome}
-        </a>
+        </Link>
         <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <section className="soft-card rounded-md p-5 sm:p-8">
             <ProfileCard user={user} />

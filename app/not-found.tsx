@@ -24,8 +24,12 @@ export default function NotFound() {
   const [locale, setLocale] = useState<'fr' | 'en'>('fr')
 
   useEffect(() => {
-    setLocale(readLocaleFromDocument())
-    setMounted(true)
+    const timer = window.setTimeout(() => {
+      setLocale(readLocaleFromDocument())
+      setMounted(true)
+    }, 0)
+
+    return () => window.clearTimeout(timer)
   }, [])
 
   const dict = useMemo(() => getDictionary(locale), [locale])

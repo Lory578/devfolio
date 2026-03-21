@@ -4,6 +4,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-blue?style=flat-square&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-ready-black?style=flat-square&logo=vercel)
+[![CI](https://github.com/Lory578/devfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Lory578/devfolio/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/licence-MIT-green?style=flat-square)
 
 ![DevFolio](public/devfolio-logo@2x.png)
