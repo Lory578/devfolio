@@ -164,9 +164,9 @@ Build command: `npm run build`
 
 ## Roadmap
 
+- Prochaine contribution: export PDF/PNG du portfolio
 - Ajouter tests unitaires et e2e
 - Ajouter analytics produit (events onboarding, copy link)
-- Ajouter export PDF/PNG du portfolio
 - Ajouter selection de templates de profil
 
 ---
