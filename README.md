@@ -11,21 +11,11 @@
 
 > Génère un portfolio professionnel à partir de ton username GitHub en un clic.
 
-**[devfolio.vercel.app](https://devfolio.vercel.app)**
+**[devfolio-git.vercel.app](https://devfolio-git.vercel.app)**
 
 ---
 
 ## Aperçu
-
-### Demo GIF Desktop (court)
-
-![Demo desktop](public/demo-desktop.gif)
-
-### Demo GIF Mobile (court)
-
-![Demo mobile](public/demo-mobile.gif)
-
-> Astuce: exporte des GIF de 8 a 12 secondes pour garder un README rapide a charger.
 
 ### Captures statiques
 
