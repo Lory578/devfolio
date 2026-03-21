@@ -25,6 +25,11 @@ export default function LanguageSwitcher({ currentLocale, label }: Props) {
 
   return (
     <div className="flex items-center gap-1.5">
+      <span aria-hidden="true" className="inline-flex h-6 w-6 items-center justify-center rounded-md border-2 border-(--line) text-(--ink-soft)">
+        <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m4 0c0 4.418-3.582 8-8 8m13-5h3m-1.5-1.5v3m-7.95 7a17.94 17.94 0 01-3.05-5.5M12 12a17.94 17.94 0 003.05 5.5M12 12a17.94 17.94 0 01-3.05 5.5" />
+        </svg>
+      </span>
       <span className="text-xs uppercase tracking-[0.04em] text-(--ink-soft)">{label}</span>
       <button
         type="button"

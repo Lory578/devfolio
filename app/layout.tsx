@@ -4,6 +4,7 @@ import { Archivo_Black, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import Footer from '@/components/Footer'
 import OnboardingGuide from '@/components/OnboardingGuide'
+import TopControls from '@/components/TopControls'
 import { getDictionary, LOCALE_COOKIE, resolveLocale } from '@/lib/i18n'
 
 const body = Space_Grotesk({ subsets: ['latin'], variable: '--font-body' })
@@ -40,9 +41,10 @@ export default async function RootLayout({
               "(function(){try{var saved=localStorage.getItem('devfolio_theme');var system=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var theme=(saved==='dark'||saved==='light')?saved:system;document.documentElement.classList.toggle('dark',theme==='dark');}catch(e){}})();",
           }}
         />
-        <div className="min-h-screen pb-20">
+        <TopControls locale={locale} labels={dict.footer} />
+        <div className="min-h-screen pb-20 pt-16 sm:pt-20">
           {children}
-          <Footer locale={locale} labels={dict.footer} />
+          <Footer labels={dict.footer} />
         </div>
         <OnboardingGuide labels={dict.onboarding} />
       </body>
