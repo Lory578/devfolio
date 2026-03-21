@@ -19,8 +19,11 @@
 
 ### Captures statiques
 
-![Screenshot DevFolio](public/Screenshot.png)
+![Screenshot DevFolio](public/Screenshot2.png)
 ![Screenshot DevFolio](public/Screenshot1.png)
+![Screenshot DevFolio](public/Screenshot3.png)
+![Screenshot DevFolio](public/Screenshot.png)
+
 
 ---
 
