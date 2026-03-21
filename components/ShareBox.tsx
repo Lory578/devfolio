@@ -11,7 +11,7 @@ interface Props {
 export default function ShareBox({ username, locale }: Props) {
   const dict = getDictionary(locale)
   const [copied, setCopied] = useState(false)
-  const [url, setUrl] = useState(`https://devfolio-git.vercel.app/${username}`)
+  const [url, setUrl] = useState(`https://www.dev-folio.tech/${username}`)
 
   useEffect(() => {
     setUrl(`${window.location.origin}/${username}`)

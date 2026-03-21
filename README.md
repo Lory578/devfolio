@@ -11,7 +11,7 @@
 
 > Génère un portfolio professionnel à partir de ton username GitHub en un clic.
 
-**[devfolio-git.vercel.app](https://devfolio-git.vercel.app)**
+**[dev-folio.tech](https://www.dev-folio.tech/)**
 
 ---
 

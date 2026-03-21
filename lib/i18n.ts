@@ -19,7 +19,7 @@ export function readLocaleFromDocument(): Locale {
 const dictionaries = {
   fr: {
     footer: {
-      tagline: 'Portfolio GitHub en 30 secondes.',
+      tagline: 'Transforme ton GitHub en portfolio.',
       languageLabel: 'Langue',
       themeLight: 'Jour',
       themeDark: 'Nuit',
@@ -79,7 +79,7 @@ const dictionaries = {
   },
   en: {
     footer: {
-      tagline: 'GitHub portfolio in 30 seconds.',
+      tagline: 'Turn your GitHub into a portfolio.',
       languageLabel: 'Language',
       themeLight: 'Day',
       themeDark: 'Night',
