@@ -1,9 +1,9 @@
 # DevFolio
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-blue?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-deployed-black?style=flat-square&logo=vercel)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-ready-black?style=flat-square&logo=vercel)
 ![License](https://img.shields.io/badge/licence-MIT-green?style=flat-square)
 
 ![DevFolio](public/devfolio-logo@2x.png)
@@ -23,31 +23,42 @@
 
 ## Fonctionnalités
 
-- **Profil complet** — nom, bio, localisation, site web, Twitter
-- **Stats automatiques** — repos publics, stars reçues, followers, ancienneté
-- **Stack détectée** — langages analysés depuis tous tes repos
-- **Projets mis en avant** — triés par nombre de stars, avec description et topics
-- **Lien partageable** — une URL propre à mettre dans ton CV, LinkedIn ou ta signature email
-- **Open Graph** — aperçu visuel quand tu partages le lien sur WhatsApp ou LinkedIn
-- **Rapide** — rendu côté serveur avec Next.js App Router, cache 1h sur les données GitHub
+- Profil complet: nom, bio, localisation, site web, social
+- Stats automatiques: repos publics, stars, followers, anciennete
+- Stack detectee: langages recuperes sur les repositories
+- Projets mis en avant: tri des repos avec descriptions et topics
+- Lien portfolio copiable pour CV et reseaux
+- UX 404 orientee conversion
+- Guide onboarding automatique (etapes de prise en main)
+- Mode jour/nuit
+- Interface bilingue FR/EN
+- Open Graph pour un partage propre sur reseaux sociaux
 
 ---
 
-## Stack
+## Stack Technique
 
 | Technologie | Usage |
 |---|---|
-| Next.js 14 | App Router, Server Components, SSR |
-| TypeScript | Typage complet end-to-end |
-| Tailwind CSS | Styles utilitaires |
-| GitHub REST API | Données profil, repos, langages |
-| Vercel | Déploiement et hébergement |
+| Next.js 16 | App Router, Server Components, rendu SSR |
+| React 19 | UI et interactivite |
+| TypeScript | Typage end-to-end |
+| Tailwind CSS v4 | Styling et design system |
+| GitHub REST API | Donnees profil, repos, langages |
+| Vercel | Hebergement et deploiement |
 
 ---
 
-## Démarrage rapide
+## Demos
 
-### 1. Cloner le projet
+- URL locale: http://localhost:3000
+- URL profil: http://localhost:3000/torvalds
+
+---
+
+## Installation
+
+### 1) Cloner et installer
 
 ```bash
 git clone https://github.com/ton-username/devfolio
@@ -55,99 +66,105 @@ cd devfolio
 npm install
 ```
 
-### 2. Configurer les variables d'environnement
+### 2) Variables d'environnement
 
-Crée un fichier `.env.local` à la racine :
+Creer un fichier `.env.local`:
 
 ```bash
 GITHUB_TOKEN=ton_token_github
 ```
 
-Génère ton token gratuitement sur [github.com/settings/tokens](https://github.com/settings/tokens) avec les scopes `public_repo` et `read:user`. Sans token tu es limité à 60 requêtes/heure, avec token tu montes à 5000/heure.
+Sans token, GitHub limite a 60 requetes/heure. Avec token, tu montes a 5000 requetes/heure.
 
-### 3. Lancer en local
+### 3) Lancer en local
 
 ```bash
 npm run dev
 ```
 
-Ouvre [http://localhost:3000](http://localhost:3000), entre un username GitHub et ton portfolio est généré.
+---
+
+## Qualite Et Tests
+
+### Commandes qualite actuelles
+
+```bash
+npm run lint
+npm run build
+```
+
+### Plan de tests a ajouter
+
+- Tests unitaires sur la normalisation des usernames
+- Tests unitaires sur la resolution de langue et theme
+- Tests d'integration des pages critiques (`/`, `/[username]`, 404)
+- Tests e2e (mobile + desktop) pour les parcours cle
+
+Stack suggeree:
+
+- Vitest + React Testing Library pour unit/integration
+- Playwright pour e2e
 
 ---
 
-## Déploiement sur Vercel
+## What I Learned
+
+- Stabiliser un projet Next.js en environnement reel (debug Turbopack, fallback webpack quand necessaire)
+- Gerer les routes dynamiques Next 16 (`params` en Promise)
+- Concevoir un design system coherent
+- Traiter les erreurs GitHub API proprement (404, etats limites)
+- Eviter les problemes d'hydratation React entre server et client
+- Concevoir un onboarding UX clair sans casser la navigation
+- Integrer i18n (FR/EN) et theme jour/nuit avec persistance
+- Penser accesibilite et responsive des la premiere version
+
+---
+
+## Deploiement Vercel
+
+### Option 1: via GitHub (recommande)
+
+1. Push le repo sur GitHub
+2. Importer le projet sur Vercel
+3. Ajouter `GITHUB_TOKEN` dans Settings > Environment Variables
+4. Deploy
+
+### Option 2: via CLI
 
 ```bash
 npm i -g vercel
 vercel
 ```
 
-Dans le dashboard Vercel, ajoute la variable d'environnement `GITHUB_TOKEN` dans **Settings → Environment Variables**.
-
-Ton portfolio sera accessible sur `https://ton-projet.vercel.app/ton-username`.
+Build command: `npm run build`
 
 ---
 
-## Structure du projet
+## Roadmap
 
-```
-devfolio/
-├── app/
-│   ├── page.tsx                  # Page d'accueil avec formulaire
-│   ├── [username]/
-│   │   └── page.tsx              # Portfolio généré dynamiquement
-│   ├── not-found.tsx             # Page 404 username introuvable
-│   ├── layout.tsx                # Layout global + métadonnées
-│   └── globals.css               # Styles globaux Tailwind
-│
-├── components/
-│   ├── ProfileCard.tsx           # Avatar, nom, bio, localisation
-│   ├── StatsGrid.tsx             # Repos, stars, followers, ancienneté
-│   ├── TechStack.tsx             # Langages détectés automatiquement
-│   ├── ProjectCard.tsx           # Carte repo avec stars et langage
-│   └── ShareBox.tsx              # Lien copiable (client component)
-│
-├── lib/
-│   └── github.ts                 # Appels GitHub API avec cache
-│
-├── types/
-│   └── github.ts                 # Types TypeScript GitHubUser, GitHubRepo
-│
-└── public/
-    ├── devfolio-logo.svg
-    ├── devfolio-icon-512.png
-    └── devfolio-icon-192.png
-```
-
----
-
-## Utilisation
-
-Entre l'URL suivante dans ton navigateur en remplaçant `username` par n'importe quel nom d'utilisateur GitHub :
-
-```
-https://devfolio.vercel.app/username
-```
-
-Exemple : `https://devfolio.vercel.app/torvalds`
+- Ajouter tests unitaires et e2e
+- Ajouter analytics produit (events onboarding, copy link)
+- Ajouter export PDF/PNG du portfolio
+- Ajouter selection de templates de profil
 
 ---
 
 ## Contribution
 
-Les contributions sont les bienvenues. Pour proposer une amélioration :
+Les contributions sont bienvenues.
 
 1. Fork le repo
-2. Crée une branche — `git checkout -b feature/ma-feature`
-3. Commit tes changements — `git commit -m 'feat: ma feature'`
-4. Push la branche — `git push origin feature/ma-feature`
-5. Ouvre une Pull Request
+2. Creer une branche `feature/ma-feature`
+3. Commit
+4. Push
+5. Ouvrir une Pull Request
 
 ---
 
 ## Licence
 
-MIT — libre d'utilisation, de modification et de distribution.
+MIT
 
 ---
- [DOAMBA Lory Hesdrie](https://github.com/lory578)
+
+[DOAMBA Lory Hesdrie](https://github.com/lory578)
